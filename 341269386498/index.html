@@ -1,0 +1,1450 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>节气文化 - 探索中国传统二十四节气</title>
+    <meta name="description" content="探索中国传统二十四节气文化，了解每个节气的由来、习俗、美食和诗词。支持NFC标签扫描功能，带您感受传统文化魅力。">
+    
+    <!-- 引入外部CDN资源，确保加载顺序正确 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-router-dom@6/umd/react-router-dom.production.min.js" crossorigin></script>
+    <script src="https://cdn.jsdelivr.net/npm/framer-motion@10.16.4/dist/framer-motion.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sonner@1.4.41/dist/sonner.umd.min.js"></script>
+    
+    <!-- 基础样式 - 确保页面加载时不会显示空白 -->
+    <style>
+      /* 重要：确保页面背景色不是透明的 */
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #f8fafc;
+        color: #1e293b;
+        min-height: 100vh;
+      }
+      
+      /* 确保内容容器可见 */
+      #root {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* 加载指示器样式 */
+      .loading-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        gap: 1rem;
+      }
+      
+      .loading-spinner {
+        border: 3px solid rgba(59, 130, 246, 0.3);
+        border-radius: 50%;
+        border-top: 3px solid #3B82F6;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
+    
+    <!-- Tailwind配置 -->
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              primary: '#3B82F6',
+              secondary: '#10B981',
+              accent: '#8B5CF6',
+            },
+            fontFamily: {
+              sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Noto Sans', 'Helvetica', 'Arial', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji'],
+            },
+          },
+        }
+      }
+    </script>
+    
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+      @layer utilities {
+        .content-auto {
+          content-visibility: auto;
+        }
+        .text-shadow {
+          text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .transition-bg-colors {
+          transition: background-color 0.3s ease;
+        }
+      }
+    </style>
+    
+    <!-- 全局样式 -->
+    <style>
+      :root {
+        --bg-color-light: #f8fafc;
+        --bg-color-dark: #0f172a;
+        --text-color-light: #1e293b;
+        --text-color-dark: #f1f5f9;
+      }
+      
+      body {
+        margin: 0;
+        padding: 0;background-color: var(--bg-color-light);
+        color: var(--text-color-light);
+        -webkit-tap-highlight-color: transparent;
+      }
+      
+      .dark body {
+        background-color: var(--bg-color-dark);
+        color: var(--text-color-dark);
+      }
+      
+      /* 自定义滚动条样式 */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+      }
+      
+      .dark ::-webkit-scrollbar-track {
+        background: #1e293b;
+      }
+      
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 4px;
+      }
+      
+      .dark ::-webkit-scrollbar-thumb {
+        background: #475569;
+      }
+      
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+      
+      .dark ::-webkit-scrollbar-thumb:hover {
+        background: #64748b;
+      }
+      
+      /* 优化移动设备触摸目标大小 */
+      @media (max-width: 640px) {
+        button, 
+        a, 
+        [role="button"] {
+          min-height: 44px;
+          min-width: 44px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+      
+      /* 动画效果 */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      
+      @keyframes slideUp {
+        from {
+          transform: translateY(20px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      
+      .fade-in {
+        animation: fadeIn 0.6s ease-in-out;
+      }
+      
+      .slide-up {
+        animation: slideUp 0.5s ease-out;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 加载指示器 -->
+    <div id="loading" class="loading-container">
+      <div class="loading-spinner"></div>
+      <p class="text-lg font-medium text-gray-700">正在加载节气文化应用...</p>
+    </div>
+    
+    <div id="root" class="hidden"></div>
+    
+    <script type="text/javascript">
+      // 确保所有DOM元素加载完成
+      document.addEventListener('DOMContentLoaded', function() {
+        // 隐藏加载指示器，显示应用根元素
+        setTimeout(function() {
+          document.getElementById('loading').classList.add('hidden');
+          document.getElementById('root').classList.remove('hidden');
+        }, 500);
+        
+        // 工具函数
+        function cn(...inputs) {
+          return inputs.filter(Boolean).join(' ');
+        }
+        
+        // 节气数据
+        const solarTerms = [
+          // 春季
+          {
+            id: "lichun",
+            name: "立春",
+            season: "spring",
+            date: "2月3-5日",
+            description: "立春是二十四节气之首，标志着万物闭藏的冬季已过去，开始进入风和日暖、万物生长的春季。在自然界，立春最显著的特点就是万物开始有复苏的迹象。",
+            foods: [
+              {
+                name: "春饼",
+                description: "立春吃春饼，是中国民间传统习俗，以迎接春天的到来。春饼象征着五谷丰登，也有迎接新春的美好寓意。",
+                image: "https://space.coze.cn/api/coze_space/gen_image?image_size=landscape_4_3&prompt=Chinese%20spring%20pancake%2C%20traditional%20food%20for%20Lichun%20solar%20term&sign=03e5bc11ef328eb89cfe2daedfdccee6"
+              }
+            ],
+            poems: [
+              {
+                title: "立春",
+                author: "杜甫",
+                content: "春日春盘细生菜，忽忆两京梅发时。盘出高门行白玉，菜传纤手送青丝。巫峡寒江那对眼，杜陵远客不胜悲。此身未知归定处，呼儿觅纸一题诗。"
+              }
+            ],
+            sceneries: [
+              {
+                name: "春江水暖",
+                description: "立春时节，气温逐渐回升，江水开始解冻，万物复苏，呈现出一派生机勃勃的景象。",
+                image: "https://space.coze.cn/api/coze_space/gen_image?image_size=landscape_16_9&prompt=Spring%20river%20scenery%2C%20warm%20sunshine%2C%20green%20trees%2C%20traditional%20Chinese%20ink%20painting%20style&sign=ea21175f24cdda7e823760043a22f404"
+              }
+            ],
+            icon: "fa-seedling"
+          },
+          {
+            id: "yushui",
+            name: "雨水",
+            season: "spring",
+            date: "2月18-20日",
+            description: "雨水节气标示着降雨开始，雨量渐增。此时，气温回升、冰雪融化、降水增多，故取名为雨水。雨水和谷雨、小满、小雪、大雪等节气一样，都是反映降水现象的节气，是古代农耕文化对于节令的反映。",
+            foods: [
+              {
+                name: "春笋",
+                description: "雨水时节，春笋开始破土而出，鲜嫩可口，是春季的时令美食。春笋含有丰富的营养，被誉为'素食第一品'。",
+                image: "https://space.coze.cn/api/coze_space/gen_image?image_size=landscape_4_3&prompt=Bamboo%20shoots%2C%20fresh%20spring%20vegetable%2C%20Chinese%20cuisine&sign=099adc336bbb1e0db3241116485825df"
+              }
+            ],
+            poems: [
+              {
+                title: "春夜喜雨",
+                author: "杜甫",
+                content: "好雨知时节，当春乃发生。随风潜入夜，润物细无声。野径云俱黑，江船火独明。晓看红湿处，花重锦官城。"
+              }
+            ],
+            sceneries: [
+              {
+                name: "烟雨江南",
+                description: "雨水时节的江南，细雨蒙蒙，青瓦白墙，宛如一幅水墨画，充满了诗意和韵味。",
+                image: "https://space.coze.cn/api/coze_space/gen_image?image_size=landscape_16_9&prompt=Misty%20rain%20in%20Jiangnan%2C%20traditional%20Chinese%20architecture%2C%20water%20town&sign=7e23a1176e8e38f222fa5d44359d2b47"
+              }
+            ],
+            icon: "fa-cloud-rain"
+          },
+          {
+            id: "jingzhe",
+            name: "惊蛰",
+            season: "spring",
+            date: "3月5-7日",
+            description: "惊蛰反映的是自然生物受节律变化影响而出现萌发生长的现象。时至惊蛰，阳气上升、气温回暖、春雷乍动、雨水增多，万物生机盎然。农耕生产与大自然的节律息息相关，惊蛰节气在农耕上有着相当重要的意义，它是古代农耕文化对于自然节令的反映。",
+            foods: [
+              {
+                name: "梨",
+                description: "惊蛰吃梨，有'离'开害虫的意思，象征着人们希望远离疾病。此外，梨还有润肺止咳的功效，适合春季食用。",
+                image: "https://space.coze.cn/api/coze_space/gen_image?image_size=landscape_4_3&prompt=Fresh%20pears%2C%20traditional%20fruit%20for%20Jingzhe%20solar%20term&sign=17382823ea70dab5fb5f7778c0e2f976"
+              }
+            ],
+            poems: [
+              {
+                title: "观田家",
+                author: "韦应物",
+                content: "微雨众卉新，一雷惊蛰始。田家几日闲，耕种从此起。丁壮俱在野，场圃亦就理。归来景常晏，饮犊西涧水。饥劬不自苦，膏泽且为喜。仓禀无宿储，徭役犹未已。方惭不耕者，禄食出闾里。"
+              }
+            ],
+            sceneries: [
+              {
+                name: "春雷乍动",
+                description: "惊蛰时节，春雷始鸣，惊醒蛰伏于地下越冬的蛰虫。此时，大地回春，万物复苏，呈现出一派生机勃勃的景象。",
+                image: "https://space.coze.cn/api/coze_space/gen_image?image_size=landscape_16_9&prompt=Thunderstorm%20in%20spring%2C%20awakening%20of%20nature%2C%20Chinese%20style&sign=d16a0f201f7e12cbf438dbe745d84378"
+              }
+            ],
+            icon: "fa-bolt"
+          },
+          // 冬季
+          {
+            id: "dongzhi",
+            name: "冬至",
+            season: "winter",
+            date: "12月21-23日",
+            description: "冬至是二十四节气中一个重要的节气，也是中国民间的传统节日。冬至是四时八节之一，被视为冬季的大节日，在古代民间有'冬至大如年'的讲法。冬至习俗因地域不同而又存在着习俗内容或细节上的差异。在中国南方地区，有冬至祭祖、宴饮的习俗。在中国北方地区，每年冬至日有吃饺子的习俗。",
+            foods: [
+              {
+                name: "冬至饺子",
+                description: "冬至吃饺子是中国北方地区的传统习俗，饺子有'消寒'之意，至今民间还流传着'冬至不端饺子碗，冻掉耳朵没人管'的民谚。",
+                image: "https://space.coze.cn/api/coze_space/gen_image?image_size=landscape_4_3&prompt=Winter%20solstice%20dumplings%2C%20traditional%20food%20for%20Dongzhi%20solar%20term&sign=031b30b2003e4aadfd5ff0934ebcce36"
+              }
+            ],
+            poems: [
+              {
+                title: "冬至",
+                author: "杜甫",
+                content: "年年至日长为客，忽忽穷愁泥杀人。江上形容吾独老，天边风俗自相亲。杖藜雪后临丹壑，鸣玉朝来散紫宸。心折此时无一寸，路迷何处见三秦。"
+              }
+            ],
+            sceneries: [
+              {
+                name: "冬至雪景",
+                description: "冬至时节，天寒地冻，雪花飘舞，是一年中白天最短、夜晚最长的一天。",
+                image: "https://space.coze.cn/api/coze_space/gen_image?image_size=landscape_16_9&prompt=Winter%20solstice%20snow%20scenery%2C%20long%20nights%2C%20traditional%20Chinese%20style&sign=8f288798b4a35b1a1546a16b1bdf9f4b"
+              }
+            ],
+            icon: "fa-sun"
+          },
+          {
+            id: "xiaohan",
+            name: "小寒",
+            season: "winter",
+            date: "1月5-7日",
+            description: "小寒是冬季的第五个节气。冷气积久而寒，小寒是天气寒冷但还没有到极点的意思，它与大寒、小暑、大暑及处暑一样，都是表示气温冷暖变化的节气。小寒节气的特点就是寒冷，但是却还没有冷到极致。",
+            foods: [
+              {
+                name: "腊八粥",
+                description: "小寒节气，中国民间有喝腊八粥的习俗。腊八粥用多种食材熬制而成，营养丰富，具有健脾养胃、补气养血、驱寒暖身的功效。",
+                image: "https://space.coze.cn/api/coze_space/gen_image?image_size=landscape_4_3&prompt=Laba%20porridge%2C%20traditional%20food%20for%20Xiaohan%20solar%20term&sign=84438c22755fce816f6413b336f0e1fd"
+              }
+            ],
+            poems: [
+              {
+                title: "小寒",
+                author: "元稹",
+                content: "小寒连大吕，欢鹊垒新巢。拾食寻河曲，衔紫绕树梢。霜鹰近北首，雊雉隐丛茅。莫怪严凝切，春冬正月交。"
+              }
+            ],
+            sceneries: [
+              {
+                name: "小寒严寒",
+                description: "小寒时节，天气寒冷，滴水成冰，是一年中最寒冷的时期之一。",
+                image: "https://space.coze.cn/api/coze_space/gen_image?image_size=landscape_16_9&prompt=Severe%20cold%20during%20Xiaohan%2C%20frozen%20river%2C%20traditional%20Chinese%20style&sign=c0402d1ad8653053a012dcc5156dec06"
+              }
+            ],
+            icon: "fa-temperature-low"
+          }
+        ];
+        
+        // 节气相关工具函数
+        function getSolarTermsBySeason(season) {
+          return solarTerms.filter(term => term.season === season);
+        }
+        
+        function getSolarTermById(id) {
+          return solarTerms.find(term => term.id === id);
+        }
+        
+        function getCurrentSolarTerm() {
+          const now = new Date();
+          const year = now.getFullYear();
+          const month = now.getMonth() + 1;
+          const day = now.getDate();
+          
+          const termDates = [
+            [2, 4, 0],   // 立春
+            [2, 19, 1],  // 雨水
+            [3, 6, 2],   // 惊蛰
+            [3, 21, 3],  // 春分
+            [4, 5, 4],   // 清明
+            [4, 20, 5],  // 谷雨
+            [5, 6, 6],   // 立夏
+            [5, 21, 7],  // 小满
+            [6, 6, 8],   // 芒种
+            [6, 21, 9],  // 夏至
+            [7, 7, 10],  // 小暑
+            [7, 23, 11], // 大暑
+            [8, 8, 12],  // 立秋
+            [8, 23, 13], // 处暑
+            [9, 8, 14],  // 白露
+            [9, 23, 15], // 秋分
+            [10, 8, 16], // 寒露
+            [10, 24, 17], // 霜降
+            [11, 8, 18], // 立冬
+            [11, 22, 19], // 小雪
+            [12, 7, 20], // 大雪
+            [12, 22, 21], // 冬至
+            [1, 6, 22],  // 小寒
+            [1, 20, 23]  // 大寒
+          ];
+          
+          let currentTermIndex = 0;
+          
+          if (month === 1) {
+            if (day <= 5) {
+              currentTermIndex = 23;
+            } else if (day <= 19) {
+              currentTermIndex = 22;
+            } else {
+              currentTermIndex = 23;
+            }
+          } else {
+            for (let i = 0; i < termDates.length; i++) {
+              const [termMonth, termDay] = termDates[i];
+              
+              if (month < termMonth) {
+                currentTermIndex = i - 1;
+                break;
+              } else if (month === termMonth) {
+                if (day < termDay) {
+                  currentTermIndex = i - 1;
+                  break;
+                } else {
+                  currentTermIndex = i;
+                }
+              }
+              
+              if (i === termDates.length - 1) {
+                currentTermIndex = i;
+              }
+            }
+          }
+          
+          if (currentTermIndex < 0) currentTermIndex = 23;
+          if (currentTermIndex >= solarTerms.length) currentTermIndex = 0;
+          
+          return solarTerms[currentTermIndex];
+        }
+        
+        // 检测是否是移动设备
+        function isMobile() {
+          return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+        
+        // 创建React上下文
+        const ThemeContext = React.createContext({
+          theme: 'light',
+          toggleTheme: () => {},
+          isDark: false,
+          activeSeason: null,
+          setActiveSeason: () => {}
+        });
+        
+        // useTheme Hook
+        function useTheme() {
+          // 默认使用亮色主题，避免暗色主题可能带来的显示问题
+          const [theme, setTheme] = React.useState(() => {
+            try {
+              const savedTheme = localStorage.getItem('theme');
+              if (savedTheme) {
+                return savedTheme === 'dark' ? 'dark' : 'light';
+              }
+            } catch (e) {
+              console.warn('无法读取localStorage中的主题设置，使用默认主题');
+            }
+            // 这里改为始终默认为light，避免根据系统主题自动选择导致的问题
+            return 'light';
+          });
+          
+          React.useEffect(() => {
+            try {
+              document.documentElement.classList.remove('light', 'dark');
+              document.documentElement.classList.add(theme);
+              localStorage.setItem('theme', theme);
+            } catch (error) {
+              console.error('主题设置失败:', error);
+            }
+          }, [theme]);
+          
+          const toggleTheme = () => {
+            setTheme(prevTheme => prevTheme === 'light' ? 'dark' : 'light');
+          };
+          
+          return {
+            theme,
+            toggleTheme,
+            isDark: theme === 'dark'
+          };
+        }
+        
+        // 组件定义
+        const Navbar = () => {
+          const { theme, toggleTheme } = React.useContext(ThemeContext);
+          const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+          const { Link } = ReactRouterDOM;
+          
+          return React.createElement(
+            'nav',
+            { className: cn(
+              'sticky top-0 z-50 transition-colors duration-300',
+              theme === 'dark' ? 'bg-gray-900/90 backdrop-blur-md border-b border-gray-800' : 'bg-white/90 backdrop-blur-md border-b border-gray-100'
+            )},
+            React.createElement(
+              'div',
+              { className: 'container mx-auto px-4 py-4 flex justify-between items-center' },
+              React.createElement(
+                Link,
+                { to: '/', className: 'flex items-center' },
+                React.createElement('i', { className: 'fa-solid fa-leaf text-2xl mr-2 text-green-500' }),
+                React.createElement('span', { className: 'text-xl font-bold' }, '节气文化')
+              ),
+              
+              React.createElement(
+                'div',
+                { className: 'md:hidden' },
+                React.createElement(
+                  'button',
+                  {
+                    onClick: () => setIsMenuOpen(!isMenuOpen),
+                    className: cn(
+                      'p-2 rounded-full transition-colors',
+                      theme === 'dark' ? 'bg-gray-800 text-gray-200' : 'bg-gray-100 text-gray-700'
+                    ),
+                    'aria-label': isMenuOpen ? '关闭菜单' : '打开菜单'
+                  },
+                  React.createElement('i', { className: `fa-solid ${isMenuOpen ? 'fa-times' : 'fa-bars'}` })
+                )
+              ),
+              
+              React.createElement(
+                'div',
+                { className: 'hidden md:flex items-center space-x-4' },
+                React.createElement(
+                  'button',
+                  {
+                    onClick: toggleTheme,
+                    className: cn(
+                      'p-2 rounded-full transition-colors',
+                      theme === 'dark' ? 'bg-gray-800 text-yellow-400' : 'bg-gray-100 text-gray-700'
+                    ),
+                    'aria-label': theme === 'dark' ? '切换到亮色模式' : '切换到暗色模式'
+                  },
+                  React.createElement('i', { className: `fa-solid ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}` })
+                )
+              )
+            ),
+            
+            isMenuOpen && React.createElement(
+              'div',
+              { className: cn(
+                'md:hidden p-4',
+                theme === 'dark' ? 'bg-gray-800 border-t border-gray-700' : 'bg-white border-t border-gray-100'
+              )},
+              React.createElement(
+                'div',
+                { className: 'flex justify-end' },
+                React.createElement(
+                  'button',
+                  {
+                    onClick: toggleTheme,
+                    className: cn(
+                      'p-2 rounded-full transition-colors',
+                      theme === 'dark' ? 'bg-gray-700 text-yellow-400' : 'bg-gray-100 text-gray-700'
+                    ),
+                    'aria-label': theme === 'dark' ? '切换到亮色模式' : '切换到暗色模式'
+                  },
+                  React.createElement('i', { className: `fa-solid ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}` })
+                )
+              )
+            )
+          );
+        };
+        
+        const Footer = () => {
+          const { theme } = React.useContext(ThemeContext);
+          
+          return React.createElement(
+            'footer',
+            { className: cn(
+              'mt-8 py-6',
+              theme === 'dark' ? 'bg-gray-900 border-t border-gray-800' : 'bg-white border-t border-gray-100'
+            )},
+            React.createElement(
+              'div',
+              { className: 'container mx-auto px-4 text-center' },
+              React.createElement(
+                'p',
+                { className: cn(
+                  'mb-2 text-sm',
+                  theme === 'dark' ? 'text-gray-400' : 'text-gray-600'
+                )},
+                React.createElement('i', { className: 'fa-solid fa-calendar-check text-green-500 mr-2' }),
+                '探索中国传统二十四节气'
+              ),
+              React.createElement(
+                'p',
+                { className: cn(
+                  'text-xs',
+                  theme === 'dark' ? 'text-gray-500' : 'text-gray-400'
+                )},
+                `© ${new Date().getFullYear()} 节气文化 - 传承中华优秀传统文化`
+              )
+            )
+          );
+        };
+        
+        const SolarTermCard = ({ term }) => {
+          const { theme } = React.useContext(ThemeContext);
+          const { Link } = ReactRouterDOM;
+          
+          const getSeasonColor = (season) => {
+            switch(season) {
+              case 'spring': return 'bg-green-500';
+              case 'summer': return 'bg-yellow-500';
+              case 'autumn': return 'bg-orange-500';
+              case 'winter': return 'bg-blue-500';
+              default: return 'bg-blue-500';
+            }
+          };
+          
+          const getSeasonText = (season) => {
+            switch(season) {
+              case 'spring': return '春季';
+              case 'summer': return '夏季';
+              case 'autumn': return '秋季';
+              case 'winter': return '冬季';
+              default: return '未知';
+            }
+          };
+          
+          return React.createElement(
+            framerMotion.motion.div,
+            {
+              whileHover: { y: -5, boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)' },
+              transition: { duration: 0.2 },
+              className: cn(
+                'rounded-xl overflow-hidden shadow-md border',
+                theme === 'dark' ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'
+              )
+            },
+            React.createElement(
+              'div',
+              { className: 'p-5' },
+              React.createElement(
+                'div',
+                { className: 'flex items-center justify-between mb-4' },
+                React.createElement(
+                  'div',
+                  { className: 'flex items-center' },
+                  React.createElement('i', { className: `fa-solid ${term.icon} text-xl sm:text-2xl mr-3 text-blue-500` }),
+                  React.createElement('h3', { className: 'text-lg sm:text-xl font-bold' }, term.name)
+                ),
+                React.createElement(
+                  'span',
+                  { className: `${getSeasonColor(term.season)} text-white text-xs font-medium px-2.5 py-0.5 rounded-full` },
+                  getSeasonText(term.season)
+                )
+              ),
+              
+              React.createElement(
+                'p',
+                { className: cn(
+                  'text-sm mb-3',
+                  theme === 'dark' ? 'text-gray-400' : 'text-gray-500'
+                )},
+                '日期: ',
+                term.date
+              ),
+              
+              React.createElement(
+                'p',
+                { className: cn(
+                  'mb-4 line-clamp-2',
+                  theme === 'dark' ? 'text-gray-300' : 'text-gray-600'
+                )},
+                term.description
+              ),
+              
+              React.createElement(
+                Link,
+                {
+                  to: `/solar-term/${term.id}`,
+                  className: cn(
+                    'inline-flex items-center text-sm font-medium px-2 py-1 rounded-md transition-colors',
+                    theme === 'dark' ? 'text-blue-400 hover:bg-blue-900/20' : 'text-blue-600 hover:bg-blue-100'
+                  )
+                },
+                '了解更多 ',
+                React.createElement('i', { className: 'fa-solid fa-arrow-right ml-1.5 text-xs' })
+              )
+            )
+          );
+        };
+        
+        const FoodSection = ({ foods }) => {
+          const { theme } = React.useContext(ThemeContext);
+          
+          return React.createElement(
+            'div',
+            { className: cn(
+              'rounded-xl p-5 shadow-lg',
+              theme === 'dark' ? 'bg-gray-800' : 'bg-white'
+            )},
+            React.createElement(
+              'div',
+              { className: 'flex items-center mb-5' },
+              React.createElement('i', { className: 'fa-solid fa-utensils text-xl sm:text-2xl mr-3 text-amber-500' }),
+              React.createElement('h2', { className: 'text-xl sm:text-2xl font-bold' }, '节气美食')
+            ),
+            
+            React.createElement(
+              'div',
+              { className: 'grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6' },
+              foods.map((food, index) => React.createElement(
+                framerMotion.motion.div,
+                {
+                  key: index,
+                  initial: { opacity: 0, x: -20 },
+                  animate: { opacity: 1, x: 0 },
+                  transition: { delay: index * 0.1, duration: 0.5 },
+                  className: cn(
+                    'flex flex-col sm:flex-row rounded-lg overflow-hidden border',
+                    theme === 'dark' ? 'border-gray-700' : 'border-gray-100'
+                  )
+                },
+                React.createElement(
+                  'div',
+                  { className: 'w-full sm:w-1/3 h-36 sm:h-40 overflow-hidden' },
+                  React.createElement('img', {
+                    src: food.image,
+                    alt: food.name,
+                    className: 'w-full h-full object-cover transition-transform duration-500 hover:scale-110'
+                  })
+                ),
+                React.createElement(
+                  'div',
+                  { className: cn(
+                    'p-4 w-full sm:w-2/3',
+                    theme === 'dark' ? 'bg-gray-800' : 'bg-white'
+                  )},
+                  React.createElement('h3', { className: 'text-base sm:text-lg font-semibold mb-2' }, food.name),
+                  React.createElement(
+                    'p',
+                    { className: cn(
+                      'text-sm',
+                      theme === 'dark' ? 'text-gray-400' : 'text-gray-600'
+                    )},
+                    food.description
+                  )
+                )
+              ))
+            )
+          );
+        };
+        
+        const PoemSection = ({ poems }) => {
+          const { theme } = React.useContext(ThemeContext);
+          
+          return React.createElement(
+            'div',
+            { className: cn(
+              'rounded-xl p-5 shadow-lg',
+              theme === 'dark' ? 'bg-gray-800' : 'bg-white'
+            )},
+            React.createElement(
+              'div',
+              { className: 'flex items-center mb-5' },
+              React.createElement('i', { className: 'fa-solid fa-book text-xl sm:text-2xl mr-3 text-purple-500' }),
+              React.createElement('h2', { className: 'text-xl sm:text-2xl font-bold' }, '节气诗词')
+            ),
+            
+            React.createElement(
+              'div',
+              { className: 'space-y-4 sm:space-y-6' },
+              poems.map((poem, index) => React.createElement(
+                framerMotion.motion.div,
+                {
+                  key: index,
+                  initial: { opacity: 0, y: 20 },
+                  animate: { opacity: 1, y: 0 },
+                  transition: { delay: index * 0.2, duration: 0.5 },
+                  className: cn(
+                    'p-4 sm:p-5 rounded-lg border',
+                    theme === 'dark' ? 'border-gray-700 bg-gray-850' : 'border-gray-100 bg-gray-50'
+                  )
+                },
+                React.createElement('h3', { className: 'text-lg sm:text-xl font-semibold mb-1' }, poem.title),
+                React.createElement(
+                  'p',
+                  { className: cn(
+                    'text-sm mb-3 sm:mb-4',
+                    theme === 'dark' ? 'text-gray-400' : 'text-gray-500'
+                  )},
+                  '作者: ',
+                  poem.author
+                ),
+                React.createElement(
+                  'div',
+                  { className: cn(
+                    'text-base sm:text-lg leading-relaxed whitespace-pre-line',
+                    theme === 'dark' ? 'text-gray-300' : 'text-gray-700'
+                  )},
+                  poem.content
+                )
+              ))
+            )
+          );
+        };
+        
+        const ScenerySection = ({ sceneries }) => {
+          const { theme } = React.useContext(ThemeContext);
+          
+          return React.createElement(
+            'div',
+            { className: cn(
+              'rounded-xl p-5 shadow-lg',
+              theme === 'dark' ? 'bg-gray-800' : 'bg-white'
+            )},
+            React.createElement(
+              'div',
+              { className: 'flex items-center mb-5' },
+              React.createElement('i', { className: 'fa-solid fa-mountain text-xl sm:text-2xl mr-3 text-green-500' }),
+              React.createElement('h2', { className: 'text-xl sm:text-2xl font-bold' }, '节气美景')
+            ),
+            
+            React.createElement(
+              'div',
+              { className: 'grid grid-cols-1 gap-4 sm:gap-6' },
+              sceneries.map((scenery, index) => React.createElement(
+                framerMotion.motion.div,
+                {
+                  key: index,
+                  initial: { opacity: 0, scale: 0.95 },
+                  animate: { opacity: 1, scale: 1 },
+                  transition: { delay: index * 0.1, duration: 0.5 },
+                  className: 'overflow-hidden rounded-lg'
+                }),
+                React.createElement(
+                  'div',
+                  { className: 'relative h-48 sm:h-64 md:h-80 overflow-hidden' },
+                  React.createElement('img', {
+                    src: scenery.image,
+                    alt: scenery.name,
+                    className: 'w-full h-full object-cover transition-transform duration-700 hover:scale-105'
+                  }),
+                  React.createElement(
+                    'div',
+                    { className: 'absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end' },
+                    React.createElement(
+                      'div',
+                      { className: 'p-4 sm:p-6 text-white' },
+                      React.createElement('h3', { className: 'text-xl sm:text-2xl font-bold mb-2' }, scenery.name)
+                    )
+                  )
+                ),
+                React.createElement(
+                  'div',
+                  { className: cn(
+                    'p-4',
+                    theme === 'dark' ? 'bg-gray-850 text-gray-300' : 'bg-gray-50 text-gray-700'
+                  )},
+                  React.createElement('p', { className: 'text-sm sm:text-base' }, scenery.description)
+                )
+              )
+            )
+          );
+        };
+        
+        const NFCScanButton = () => {
+          const [isScanning, setIsScanning] = React.useState(false);
+          const navigate = ReactRouterDOM.useNavigate();
+          
+          const handleNFCScan = async () => {
+            if (!('NDEFReader' in window)) {
+              sonner.toast.error('您的浏览器不支持NFC功能，请使用支持NFC的浏览器');
+              return;
+            }
+            
+            setIsScanning(true);
+            sonner.toast.info('请将NFC标签靠近设备背面感应区域');
+            
+            try {
+              const reader = new window.NDEFReader();
+              
+              await reader.scan();
+              
+              reader.onreading = (event) => {
+                const message = event.message;
+                
+                for (const record of message.records) {
+                  if (record.recordType === 'text') {
+                    const decoder = new TextDecoder(record.encoding || 'utf-8');
+                    const text = decoder.decode(record.data);
+                    
+                    handleNFCData(text.trim());
+                  } else {
+                    sonner.toast.info('NFC标签格式不支持，跳转到当前节气页面');
+                    const currentTerm = getCurrentSolarTerm();
+                    navigate(`/solar-term/${currentTerm.id}`);
+                  }
+                }
+              };
+              
+              reader.onreadingerror = () => {
+                sonner.toast.error('读取NFC标签时发生错误，请重试');
+                setIsScanning(false);
+              };
+              
+              setTimeout(() => {
+                if (isScanning) {
+                  setIsScanning(false);
+                  sonner.toast.info('NFC扫描已自动停止');
+                }
+              }, 30000);
+              
+            } catch (error) {
+              console.error('NFC初始化失败:', error);
+              sonner.toast.error('NFC扫描启动失败，请重试');
+              setIsScanning(false);
+            }
+          };
+          
+          const handleNFCData = (data) => {
+            setIsScanning(false);
+            
+            sonner.toast.success(`成功读取NFC标签: ${data}`);
+            
+            const isValidTermId = solarTerms.some(term => term.id === data);
+            
+            if (isValidTermId) {
+              navigate(`/solar-term/${data}`);
+            } else {
+              sonner.toast.info(`标签内容不是有效的节气ID，跳转到当前节气页面`);
+              const currentTerm = getCurrentSolarTerm();
+              navigate(`/solar-term/${currentTerm.id}`);
+            }
+          };
+          
+          if (!isMobile()) {
+            return null;
+          }
+          
+          return React.createElement(
+            'div',
+            { className: 'fixed bottom-6 right-6 z-40' },
+            React.createElement(
+              'button',
+              {
+                onClick: handleNFCScan,
+                disabled: isScanning,
+                className: cn(
+                  'group relative flex items-center justify-center w-14 h-14 rounded-full shadow-lg transition-all duration-300',
+                  isScanning ? 'bg-blue-600 animate-pulse' : 'bg-blue-500 hover:bg-blue-600'
+                ),
+                'aria-label': '扫描NFC标签'
+              },
+              React.createElement('i', { className: cn(
+                'fa-solid fa-nfc-symbol text-white text-2xl transform transition-transform duration-300',
+                isScanning ? 'animate-spin' : 'group-hover:scale-110'
+              )}),
+              
+              React.createElement(
+                'span',
+                { className: 'absolute -top-10 right-0 whitespace-nowrap bg-gray-800 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity' },
+                '扫描节气NFC标签'
+              )
+            ),
+            
+            React.createElement(
+              'div',
+              { className: 'fixed bottom-6 left-6' },
+              React.createElement(
+                'button',
+                {
+                  onClick: () => {
+                    document.getElementById('nfc-guide-modal')?.classList.remove('hidden');
+                  },
+                  className: 'flex items-center justify-center w-12 h-12 rounded-full bg-amber-500 text-white shadow-lg hover:bg-amber-600 transition-colors',
+                  'aria-label': '查看NFC使用指南'
+                },
+                React.createElement('i', { className: 'fa-solid fa-question text-lg' })
+              )
+            ),
+            
+            React.createElement(
+              'div',
+              { id: 'nfc-guide-modal', className: 'hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4' },
+              React.createElement(
+                'div',
+                { className: 'bg-white dark:bg-gray-800 rounded-xl max-w-md w-full max-h-[80vh] overflow-y-auto' },
+                React.createElement(
+                  'div',
+                  { className: 'p-6' },
+                  React.createElement(
+                    'div',
+                    { className: 'flex justify-between items-center mb-4' },
+                    React.createElement('h3', { className: 'text-xl font-bold text-gray-800 dark:text-white' }, 'NFC标签使用指南'),
+                    React.createElement(
+                      'button',
+                      {
+                        onClick: () => {
+                          document.getElementById('nfc-guide-modal')?.classList.add('hidden');
+                        },
+                        className: 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200',
+                        'aria-label': '关闭'
+                      },
+                      React.createElement('i', { className: 'fa-solid fa-times text-xl' })
+                    )
+                  ),
+                  
+                  React.createElement(
+                    'div',
+                    { className: 'space-y-4 text-gray-700 dark:text-gray-300' },
+                    React.createElement(
+                      'div',
+                      null,
+                      React.createElement('h4', { className: 'font-semibold mb-2 text-gray-800 dark:text-white' }, 'NFC识别机制说明'),
+                      React.createElement('p', { className: 'mb-3' }, '本应用的NFC功能支持两种工作模式：'),
+                      React.createElement(
+                        'ul',
+                        { className: 'list-disc list-inside space-y-2 pl-2' },
+                        React.createElement('li', null, React.createElement('span', { className: 'font-medium' }, '特定节气标签识别'), '：如果NFC标签中写入了有效的节气ID，应用会直接跳转到对应节气页面'),
+                        React.createElement('li', null, React.createElement('span', { className: 'font-medium' }, '通用标签识别'), '：如果扫描的是普通NFC标签（未写入特定节气ID），应用会自动跳转到当前日期对应的节气页面')
+                      )
+                    )
+                  ),
+                  
+                  React.createElement(
+                    'button',
+                    {
+                      onClick: () => {
+                        document.getElementById('nfc-guide-modal')?.classList.add('hidden');
+                      },
+                      className: 'mt-6 w-full py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors'
+                    },
+                    '我知道了'
+                  )
+                )
+              )
+            )
+          );
+        };
+        
+        // 页面组件
+        const Home = () => {
+          const { theme, activeSeason, setActiveSeason } = React.useContext(ThemeContext);
+          const [searchTerm, setSearchTerm] = React.useState('');
+          const { Link } = ReactRouterDOM;
+          
+          const currentTerm = getCurrentSolarTerm();
+          const filteredTerms = searchTerm 
+            ? solarTerms.filter(term => 
+                term.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                term.description.toLowerCase().includes(searchTerm.toLowerCase())
+              )
+            : (activeSeason ? getSolarTermsBySeason(activeSeason) : solarTerms);
+          
+          const seasons = [
+            { id: 'spring', name: '春季', icon: 'fa-seedling', color: 'from-green-400 to-emerald-600' },
+            { id: 'summer', name: '夏季', icon: 'fa-sun', color: 'from-yellow-400 to-orange-600' },
+            { id: 'autumn', name: '秋季', icon: 'fa-leaf', color: 'from-amber-400 to-red-600' },
+            { id: 'winter', name: '冬季', icon: 'fa-snowflake', color: 'from-blue-400 to-indigo-600' }
+          ];
+          
+          return React.createElement(
+            'div',
+            { className: cn(
+              'min-h-screen',
+              theme === 'dark' ? 'bg-gray-900 text-gray-100' : 'bg-white text-gray-800'
+            )},
+            React.createElement(
+              framerMotion.motion.div,
+              {
+                className: 'rounded-2xl p-5 sm:p-6 mb-6 sm:mb-8 text-white bg-gradient-to-r from-blue-600 to-teal-500 shadow-lg',
+                initial: { opacity: 0, y: -20 },
+                animate: { opacity: 1, y: 0 },
+                transition: { duration: 0.6 }
+              },
+              React.createElement('h1', { className: 'text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4' }, '探索中国传统二十四节气'),
+              React.createElement('p', { className: 'text-base sm:text-lg opacity-90' }, '了解节气知识，感受传统文化魅力')
+            ),
+            
+            React.createElement(
+              framerMotion.motion.div,
+              {
+                className: cn(
+                  'mb-8 rounded-2xl p-5 sm:p-6 shadow-lg border',
+                  theme === 'dark' ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'
+                ),
+                initial: { opacity: 0 },
+                animate: { opacity: 1 },
+                transition: { delay: 0.2, duration: 0.6 }
+              },
+              React.createElement(
+                'div',
+                { className: 'flex items-center mb-4' },
+                React.createElement('i', { className: `fa-solid ${currentTerm.icon} text-2xl mr-3 text-blue-500` }),
+                React.createElement('h2', { className: 'text-xl sm:text-2xl font-bold' }, '当前节气: ', currentTerm.name)
+              ),
+              React.createElement(
+                'p',
+                { className: cn(
+                  'text-gray-600 dark:text-gray-300 mb-4 text-sm sm:text-base'
+                )},
+                currentTerm.description
+              ),
+              React.createElement(
+                Link,
+                {
+                  to: `/solar-term/${currentTerm.id}`,
+                  className: 'inline-flex items-center text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300'
+                },
+                '查看详情 ',
+                React.createElement('i', { className: 'fa-solid fa-arrow-right ml-2' })
+              ),
+              
+              isMobile() && React.createElement(
+                'div',
+                { className: 'mt-4 p-3 bg-amber-50 dark:bg-amber-900/20 rounded-lg' },
+                React.createElement(
+                  'p',
+                  { className: 'text-sm text-amber-800 dark:text-amber-300 flex items-center' },
+                  React.createElement('i', { className: 'fa-solid fa-nfc-symbol mr-2' }),
+                  React.createElement('span', null, '使用右下角的NFC按钮扫描任意NFC标签，自动跳转到节气详情页面')
+                )
+              )
+            ),
+            
+            React.createElement(
+              'div',
+              { className: 'mb-6' },
+              React.createElement(
+                'div',
+                { className: cn(
+                  'relative rounded-lg overflow-hidden',
+                  theme === 'dark' ? 'bg-gray-800' : 'bg-gray-100'
+                )},
+                React.createElement('input', {
+                  type: 'text',
+                  placeholder: '搜索节气...',
+                  value: searchTerm,
+                  onChange: (e) => setSearchTerm(e.target.value),
+                  className: cn(
+                    'w-full p-4 pl-12 focus:outline-none',
+                    theme === 'dark' ? 'bg-gray-800 text-white placeholder-gray-400' : 'bg-gray-100 text-gray-800 placeholder-gray-500'
+                  )
+                }),
+                React.createElement('i', { className: 'fa-solid fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400' })
+              )
+            ),
+            
+            React.createElement(
+              'div',
+              { className: 'mb-6' },
+              React.createElement('h3', { className: 'text-lg sm:text-xl font-semibold mb-3' }, '按季节浏览'),
+              React.createElement(
+                'div',
+                { className: 'flex flex-wrap gap-2 sm:gap-3' },
+                React.createElement(
+                  'button',
+                  {
+                    onClick: () => setActiveSeason(null),
+                    className: cn(
+                      'px-4 py-2 rounded-full transition-all text-sm sm:text-base',
+                      !activeSeason 
+                        ? 'bg-blue-500 text-white shadow-md' 
+                        : theme === 'dark' ? 'bg-gray-800 text-gray-300' : 'bg-gray-100 text-gray-700'
+                    )
+                  },
+                  '全部节气'
+                ),
+                
+                seasons.map(season => React.createElement(
+                  'button',
+                  {
+                    key: season.id,
+                    onClick: () => setActiveSeason(season.id),
+                    className: cn(
+                      'px-4 py-2 rounded-full transition-all flex items-center text-sm sm:text-base',
+                      activeSeason === season.id 
+                        ? `bg-gradient-to-r ${season.color} text-white shadow-md` 
+                        : theme === 'dark' ? 'bg-gray-800 text-gray-300' : 'bg-gray-100 text-gray-700'
+                    )
+                  },
+                  React.createElement('i', { className: `fa-solid ${season.icon} mr-2` }),
+                  season.name
+                ))
+              )
+            ),
+            
+            React.createElement(
+              'div',
+              { className: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6' },
+              filteredTerms.map((term, index) => React.createElement(
+                framerMotion.motion.div,
+                {
+                  key: term.id,
+                  initial: { opacity: 0, y: 20 },
+                  animate: { opacity: 1, y: 0 },
+                  transition: { delay: index * 0.1, duration: 0.5 }
+                },
+                React.createElement(SolarTermCard, { term })
+              ))
+            ),
+            
+            filteredTerms.length === 0 && React.createElement(
+              'div',
+              { className: 'text-center py-10 text-gray-500 dark:text-gray-400' },
+              React.createElement('i', { className: 'fa-solid fa-search-minus text-4xl mb-3' }),
+              React.createElement('p', null, '没有找到匹配的节气')
+            )
+          );
+        };
+        
+        const SolarTermDetail = () => {
+          const { id } = ReactRouterDOM.useParams();
+          const { theme } = React.useContext(ThemeContext);
+          const [solarTerm, setSolarTerm] = React.useState(null);
+          const [loading, setLoading] = React.useState(true);
+          const { Link } = ReactRouterDOM;
+          
+          React.useEffect(() => {
+            const term = getSolarTermById(id || '');
+            setSolarTerm(term);
+            setLoading(false);
+          }, [id]);
+          
+          if (loading) {
+            return React.createElement(
+              'div',
+              { className: 'flex justify-center items-center min-h-[60vh]' },
+              React.createElement('div', { className: 'animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500' })
+            );
+          }
+          
+          if (!solarTerm) {
+            return React.createElement(
+              'div',
+              { className: 'text-center py-20' },
+              React.createElement('i', { className: 'fa-solid fa-exclamation-circle text-4xl text-red-500 mb-4' }),
+              React.createElement('h2', { className: 'text-2xl font-bold mb-2' }, '未找到节气信息'),
+              React.createElement('p', { className: 'text-gray-500 mb-6' }, '请检查您访问的URL是否正确'),
+              React.createElement(
+                Link,
+                {
+                  to: '/',
+                  className: 'inline-flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors'
+                },
+                React.createElement('i', { className: 'fa-solid fa-arrow-left mr-2' }),
+                ' 返回首页'
+              )
+            );
+          }
+          
+          const getSeasonColor = (season) => {
+            switch(season) {
+              case 'spring': return 'from-green-400 to-emerald-600';
+              case 'summer': return 'from-yellow-400 to-orange-600';
+              case 'autumn': return 'from-amber-400 to-red-600';
+              case 'winter': return 'from-blue-400 to-indigo-600';
+              default: return 'from-blue-400 to-teal-500';
+            }
+          };
+          
+          return React.createElement(
+            'div',
+            { className: cn(
+              'min-h-screen',
+              theme === 'dark' ? 'bg-gray-900 text-gray-100' : 'bg-white text-gray-800'
+            )},
+            React.createElement(
+              'div',
+              { className: 'mb-6' },
+              React.createElement(
+                Link,
+                {
+                  to: '/',
+                  className: cn(
+                    'inline-flex items-center py-3 px-4 rounded-lg',
+                    theme === 'dark' ? 'text-blue-400 hover:bg-gray-800' : 'text-blue-600 hover:bg-gray-100'
+                  )
+                },
+                React.createElement('i', { className: 'fa-solid fa-arrow-left mr-2' }),
+                ' 返回节气列表'
+              )
+            ),
+            
+            React.createElement(
+              framerMotion.motion.div,
+              {
+                className: 'rounded-2xl overflow-hidden shadow-lg mb-6 sm:mb-8',
+                initial: { opacity: 0, y: -20 },
+                animate: { opacity: 1, y: 0 },
+                transition: { duration: 0.6 }
+              },
+              React.createElement(
+                'div',
+                { className: `p-6 bg-gradient-to-r ${getSeasonColor(solarTerm.season)} text-white` },
+                React.createElement(
+                  'div',
+                  { className: 'flex items-center mb-4' },
+                  React.createElement('i', { className: `fa-solid ${solarTerm.icon} text-3xl sm:text-4xl mr-3 sm:mr-4` }),
+                  React.createElement(
+                    'div',
+                    null,
+                    React.createElement('h1', { className: 'text-2xl sm:text-4xl font-bold' }, solarTerm.name),
+                    React.createElement('p', { className: 'text-base sm:text-lg opacity-90' }, '日期: ', solarTerm.date)
+                  )
+                )
+              ),
+              
+              React.createElement(
+                'div',
+                { className: cn(
+                  'p-5 sm:p-6',
+                  theme === 'dark' ? 'bg-gray-800' : 'bg-white'
+                )},
+                React.createElement('h2', { className: 'text-xl sm:text-2xl font-semibold mb-3 sm:mb-4' }, '节气介绍'),
+                React.createElement(
+                  'p',
+                  { className: cn(
+                    'text-base sm:text-lg leading-relaxed',
+                    theme === 'dark' ? 'text-gray-300' : 'text-gray-700'
+                  )},
+                  solarTerm.description
+                )
+              )
+            ),
+            
+            React.createElement(
+              framerMotion.motion.section,
+              {
+                initial: { opacity: 0, y: 20 },
+                animate: { opacity: 1, y: 0 },
+                transition: { delay: 0.2, duration: 0.6 }
+              },
+              React.createElement(FoodSection, { foods: solarTerm.foods })
+            ),
+            
+            React.createElement(
+              framerMotion.motion.section,
+              {
+                initial: { opacity: 0, y: 20 },
+                animate: { opacity: 1, y: 0 },
+                transition: { delay: 0.4, duration: 0.6 },
+                className: 'mt-6 sm:mt-10'
+              },
+              React.createElement(PoemSection, { poems: solarTerm.poems })
+            ),
+            
+            React.createElement(
+              framerMotion.motion.section,
+              {
+                initial: { opacity: 0, y: 20 },
+                animate: { opacity: 1, y: 0 },
+                transition: { delay: 0.6, duration: 0.6 },
+                className: 'mt-6 sm:mt-10'
+              },
+              React.createElement(ScenerySection, { sceneries: solarTerm.sceneries })
+            )
+          );
+        };
+        
+        // 主应用组件
+        const App = () => {
+          const { theme, toggleTheme, isDark } = useTheme();
+          const [activeSeason, setActiveSeason] = React.useState(null);
+          const { Routes, Route } = ReactRouterDOM;
+          
+          return React.createElement(
+            ThemeContext.Provider,
+            { value: { theme, toggleTheme, isDark, activeSeason, setActiveSeason } },
+            React.createElement(
+              'div',
+              { className: cn(
+                'min-h-screen transition-colors duration-300',
+                theme === 'dark' ? 'bg-gray-900 text-gray-100' : 'bg-gradient-to-b from-green-50 to-blue-50 text-gray-800'
+              )},
+              React.createElement(Navbar),
+              React.createElement(
+                'main',
+                { className: 'container mx-auto px-4 py-6 sm:py-8 max-w-7xl' },
+                React.createElement(
+                  Routes,
+                  null,
+                  React.createElement(Route, { path: '/', element: React.createElement(Home) }),
+                  React.createElement(Route, { path: '/solar-term/:id', element: React.createElement(SolarTermDetail) }),
+                  React.createElement(Route, { path: '*', element: React.createElement(Home) })
+                )
+              ),
+              React.createElement(Footer),
+              React.createElement(NFCScanButton)
+            )
+          );
+        };
+        
+        // 渲染应用 - 添加错误处理
+        try {
+          const rootElement = document.getElementById('root');
+          if (rootElement) {
+            const root = ReactDOM.createRoot(rootElement);
+            root.render(
+              React.createElement(
+                React.StrictMode,
+                null,
+                React.createElement(
+                  ReactRouterDOM.HashRouter, // 使用HashRouter代替BrowserRouter以支持静态文件部署
+                  null,
+                  React.createElement(App),
+                  React.createElement(sonner.Toaster)
+                )
+              )
+            );
+          } else {
+            console.error('Root element not found');
+            // 如果root元素不存在，直接在body中显示错误信息
+            document.body.innerHTML = `
+              <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; text-align: center; background-color: #f8fafc; color: #1e293b;">
+                <h1 style="color: #ef4444; font-size: 2rem; margin-bottom: 1rem;">加载失败</h1>
+                <p style="font-size: 1.1rem; margin-bottom: 2rem;">无法找到应用根元素，请检查HTML结构</p>
+                <div style="max-width: 400px; background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);">
+                  <p style="margin-bottom: 10px;">节气文化 - 探索中国传统二十四节气</p>
+                  <p style="font-size: 0.9rem; color: #64748b;">了解节气知识，感受传统文化魅力</p>
+                </div>
+              </div>
+            `;
+          }
+        } catch (error) {
+          console.error('应用初始化失败:', error);
+          // 渲染备用内容
+          document.body.innerHTML = `
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; text-align: center; background-color: #f8fafc; color: #1e293b;">
+              <h1 style="color: #ef4444; font-size: 2rem; margin-bottom: 1rem;">应用加载失败</h1>
+              <p style="font-size: 1.1rem; margin-bottom: 2rem;">请刷新页面或稍后再试</p>
+              <button onclick="location.reload()" style="padding: 10px 20px; background-color: #3b82f6; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                刷新页面
+              </button>
+            </div>
+          `;
+        }
+      }, false);
+    </script>
+  </body>
+</html>
